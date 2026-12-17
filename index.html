@@ -1,14 +1,63 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
-  <meta charset="UTF-8">
-  <title>We are family</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We are family</title>
 </head>
-<body>
-  <h1>我们的网页</h1>
-  <p>BB拉布</p>
-  <p>爱你哦</p>
-  <img src="photo.jpg" alt="照片" width="500">
+
+<body style="text-align:center;">
+
+    <h1>我们的网页 ❤️</h1>
+
+    <p>BB拉布</p>
+    <p>爱你哦</p>
+
+    <img src="photo.jpg"
+         alt="我们的照片"
+         style="width:90%; max-width:500px; height:auto;">
+
+    <div style="margin-top:40px;">
+
+        <h2>❤️ 距离我们下次见面还有 ❤️</h2>
+
+        <h1 id="countdown" style="color:#ff69b4;">
+            正在计算...
+        </h1>
+
+    </div>
+
+    <script>
+
+        // 设置见面日期（北京时间）
+        const targetDate = new Date("2027-03-24T00:00:00+08:00");
+
+        function updateCountdown() {
+
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById("countdown").innerHTML =
+                    "❤️ 终于见面啦！❤️";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById("countdown").innerHTML =
+                `${days}天 ${hours}小时 ${minutes}分 ${seconds}秒`;
+        }
+
+        updateCountdown();
+
+        setInterval(updateCountdown, 1000);
+
+    </script>
+
 </body>
 </html>
-
