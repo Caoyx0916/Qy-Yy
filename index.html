@@ -4,7 +4,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>We are family</title>
+    <title>恋记</title>
+
+     <style>
+    .heart {
+        position: fixed;
+        top: -50px;
+        font-size: 30px;
+        animation: fall 4s linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes fall {
+        0% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        100% {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+</style>
 </head>
 
 <body style="text-align:center;">
@@ -27,6 +49,38 @@
         </h1>
 
     </div>
+
+    <button onclick="rainHearts()">❤️</button>
+
+    <script>
+    function rainHearts() {
+
+        for (let i = 0; i < 50; i++) {
+
+            const heart = document.createElement("div");
+
+            heart.innerHTML = "❤️";
+
+            heart.className = "heart";
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.fontSize = (Math.random() * 30 + 15) + "px";
+
+            heart.style.animationDuration =
+                (Math.random() * 3 + 2) + "s";
+
+            heart.style.animationDelay =
+                Math.random() * 2 + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+    }
+</script>
 
     <script>
 
